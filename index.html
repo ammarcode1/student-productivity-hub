@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Productivity Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Display + Body pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3/src/index.js"></script>
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <span class="loader-text">Loading Hub…</span>
+    </div>
+  </div>
+
+  <!-- ===== SIDEBAR NAV ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <i class="ph-bold ph-lightning"></i>
+      <span>StudyHub</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-link active" data-section="dashboard">
+        <i class="ph-bold ph-squares-four"></i><span>Dashboard</span>
+      </a>
+      <a href="#pomodoro" class="nav-link" data-section="pomodoro">
+        <i class="ph-bold ph-timer"></i><span>Pomodoro</span>
+      </a>
+      <a href="#todos" class="nav-link" data-section="todos">
+        <i class="ph-bold ph-check-square"></i><span>Tasks</span>
+      </a>
+      <a href="#goals" class="nav-link" data-section="goals">
+        <i class="ph-bold ph-flag"></i><span>Goals</span>
+      </a>
+      <a href="#notes" class="nav-link" data-section="notes">
+        <i class="ph-bold ph-note-pencil"></i><span>Notes</span>
+      </a>
+      <a href="#focus" class="nav-link" data-section="focus">
+        <i class="ph-bold ph-eye"></i><span>Focus Mode</span>
+      </a>
+      <a href="#habits" class="nav-link" data-section="habits">
+        <i class="ph-bold ph-calendar-check"></i><span>Habits</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <i class="ph-bold ph-sun" id="themeIcon"></i>
+        <span id="themeLabel">Light Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== MOBILE TOP BAR ===== -->
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <i class="ph-bold ph-list"></i>
+    </button>
+    <span class="topbar-title">StudyHub</span>
+    <button class="theme-toggle-mobile" id="themeToggleMobile">
+      <i class="ph-bold ph-sun" id="themeIconMobile"></i>
+    </button>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- ===== DASHBOARD SECTION ===== -->
+    <section id="dashboard" class="section active">
+
+      <!-- Hero Greeting -->
+      <div class="hero-greeting">
+        <div class="greeting-left">
+          <p class="greeting-sub" id="greetingTime">Good Morning</p>
+          <h1 class="greeting-main">Hello, <span class="grad-text" id="studentName">Student</span> 👋</h1>
+          <p class="greeting-date" id="liveDateTime">Loading…</p>
+        </div>
+        <div class="greeting-right">
+          <button class="btn btn-ghost" id="editNameBtn">
+            <i class="ph-bold ph-pencil-simple"></i> Edit Name
+          </button>
+        </div>
+      </div>
+
+      <!-- Name Edit Modal -->
+      <div class="modal-overlay" id="nameModal">
+        <div class="modal-card">
+          <h3>What's your name?</h3>
+          <input type="text" id="nameInput" placeholder="Enter your name…" maxlength="30" />
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="cancelNameBtn">Cancel</button>
+            <button class="btn btn-primary" id="saveNameBtn">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Cards Row -->
+      <div class="stats-grid">
+        <div class="stat-card card">
+          <div class="stat-icon" style="--ic:#6C63FF"><i class="ph-bold ph-check-circle"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Tasks Done</span>
+            <span class="stat-value" id="statCompleted">0</span>
+          </div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon" style="--ic:#FF6584"><i class="ph-bold ph-list-bullets"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Tasks</span>
+            <span class="stat-value" id="statTotal">0</span>
+          </div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon" style="--ic:#43C59E"><i class="ph-bold ph-chart-line-up"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Completion</span>
+            <span class="stat-value" id="statPercent">0%</span>
+          </div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon" style="--ic:#FFBB33"><i class="ph-bold ph-clock"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Focus Sessions</span>
+            <span class="stat-value" id="statSessions">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="card progress-card">
+        <div class="progress-header">
+          <span>Today's Progress</span>
+          <span id="progressLabel">0 / 0 tasks</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Motivational Quote -->
+      <div class="card quote-card" id="quoteSection">
+        <div class="quote-icon"><i class="ph-bold ph-quotes"></i></div>
+        <p class="quote-text" id="quoteText">Loading quote…</p>
+        <span class="quote-author" id="quoteAuthor"></span>
+        <button class="btn btn-ghost quote-btn" id="refreshQuote">
+          <i class="ph-bold ph-arrows-clockwise"></i> New Quote
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ===== POMODORO SECTION ===== -->
+    <section id="pomodoro" class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-bold ph-timer"></i> Pomodoro Timer</h2>
+        <p class="section-sub">Stay focused. Take breaks.</p>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="pomo-modes">
+        <button class="pomo-mode-btn active" data-mode="pomodoro" data-time="1500">Pomodoro</button>
+        <button class="pomo-mode-btn" data-mode="short" data-time="300">Short Break</button>
+        <button class="pomo-mode-btn" data-mode="long" data-time="900">Long Break</button>
+      </div>
+
+      <!-- Circular Timer -->
+      <div class="timer-wrapper">
+        <svg class="timer-svg" viewBox="0 0 260 260">
+          <circle class="timer-bg" cx="130" cy="130" r="116" />
+          <circle class="timer-ring" id="timerRing" cx="130" cy="130" r="116"
+            stroke-dasharray="729" stroke-dashoffset="0" />
+        </svg>
+        <div class="timer-display">
+          <span id="timerTime">25:00</span>
+          <span id="timerMode">Focus Time</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="pomo-controls">
+        <button class="btn btn-ghost icon-btn" id="resetTimer" title="Reset">
+          <i class="ph-bold ph-arrow-counter-clockwise"></i>
+        </button>
+        <button class="btn btn-primary pomo-start" id="startTimer">
+          <i class="ph-bold ph-play"></i> Start
+        </button>
+        <button class="btn btn-ghost icon-btn" id="skipTimer" title="Skip">
+          <i class="ph-bold ph-skip-forward"></i>
+        </button>
+      </div>
+
+      <!-- Session Count -->
+      <div class="pomo-sessions">
+        <span>Sessions today: <strong id="pomoCount">0</strong></span>
+        <div class="session-dots" id="sessionDots"></div>
+      </div>
+    </section>
+
+    <!-- ===== TODOS SECTION ===== -->
+    <section id="todos" class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-bold ph-check-square"></i> Task Manager</h2>
+        <p class="section-sub">Capture everything. Miss nothing.</p>
+      </div>
+
+      <!-- Add Task -->
+      <div class="input-row card">
+        <input type="text" id="todoInput" placeholder="Add a new task… (press Enter)" maxlength="100" />
+        <select id="todoPriority">
+          <option value="normal">Normal</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="btn btn-primary" id="addTodoBtn">
+          <i class="ph-bold ph-plus"></i> Add
+        </button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All <span id="fAll" class="badge">0</span></button>
+        <button class="filter-btn" data-filter="active">Active <span id="fActive" class="badge">0</span></button>
+        <button class="filter-btn" data-filter="done">Done <span id="fDone" class="badge">0</span></button>
+      </div>
+
+      <!-- Task List -->
+      <ul class="todo-list" id="todoList">
+        <!-- Tasks injected by JS -->
+      </ul>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="todoEmpty">
+        <i class="ph-bold ph-clipboard-text"></i>
+        <p>No tasks yet. Add one above!</p>
+      </div>
+
+      <!-- Clear Completed -->
+      <div class="todo-footer">
+        <span id="todoCounter">0 tasks remaining</span>
+        <button class="btn btn-ghost btn-sm" id="clearCompleted">Clear Completed</button>
+      </div>
+    </section>
+
+    <!-- ===== GOALS SECTION ===== -->
+    <section id="goals" class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-bold ph-flag"></i> Daily Goals</h2>
+        <p class="section-sub">Set intentions. Track progress.</p>
+      </div>
+
+      <!-- Add Goal -->
+      <div class="input-row card">
+        <input type="text" id="goalInput" placeholder="What's your goal today?…" maxlength="80" />
+        <button class="btn btn-primary" id="addGoalBtn">
+          <i class="ph-bold ph-plus"></i> Add
+        </button>
+      </div>
+
+      <!-- Goals Progress Bar -->
+      <div class="card goals-progress-card">
+        <div class="progress-header">
+          <span>Goals Achieved</span>
+          <span id="goalsProgressLabel">0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill goal-fill" id="goalsProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Goals List -->
+      <ul class="goal-list" id="goalList"></ul>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="goalEmpty">
+        <i class="ph-bold ph-flag"></i>
+        <p>No goals set for today. Dream big!</p>
+      </div>
+    </section>
+
+    <!-- ===== QUICK NOTES SECTION ===== -->
+    <section id="notes" class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-bold ph-note-pencil"></i> Quick Notes</h2>
+        <p class="section-sub">Jot down thoughts instantly.</p>
+      </div>
+
+      <div class="notes-grid" id="notesGrid">
+        <!-- Notes rendered by JS -->
+      </div>
+
+      <div class="empty-state" id="notesEmpty">
+        <i class="ph-bold ph-note"></i>
+        <p>No notes yet. Write something!</p>
+      </div>
+
+      <div class="notes-add-area card">
+        <textarea id="noteTextarea" placeholder="Write your note here…" rows="3" maxlength="300"></textarea>
+        <div class="notes-add-footer">
+          <select id="noteColor">
+            <option value="yellow">🟡 Yellow</option>
+            <option value="blue">🔵 Blue</option>
+            <option value="green">🟢 Green</option>
+            <option value="pink">🩷 Pink</option>
+            <option value="purple">🟣 Purple</option>
+          </select>
+          <button class="btn btn-primary" id="addNoteBtn">
+            <i class="ph-bold ph-plus"></i> Add Note
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOCUS MODE SECTION ===== -->
+    <section id="focus" class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-bold ph-eye"></i> Focus Mode</h2>
+        <p class="section-sub">Block distractions. Enter the zone.</p>
+      </div>
+
+      <div class="focus-hub card">
+        <div class="focus-center">
+          <div class="focus-orb" id="focusOrb">
+            <i class="ph-bold ph-brain"></i>
+          </div>
+          <h3 id="focusStatus">Ready to Focus?</h3>
+          <p id="focusDesc">Press Start Focus to begin a distraction-free session.</p>
+          <button class="btn btn-primary" id="focusBtn">
+            <i class="ph-bold ph-play"></i> Start Focus
+          </button>
+        </div>
+
+        <!-- Ambient sound selector -->
+        <div class="ambient-panel">
+          <p class="ambient-label">Ambient Sound</p>
+          <div class="ambient-btns">
+            <button class="ambient-btn active" data-sound="none"><i class="ph-bold ph-speaker-slash"></i> None</button>
+            <button class="ambient-btn" data-sound="rain"><i class="ph-bold ph-cloud-rain"></i> Rain</button>
+            <button class="ambient-btn" data-sound="cafe"><i class="ph-bold ph-coffee"></i> Café</button>
+            <button class="ambient-btn" data-sound="forest"><i class="ph-bold ph-tree-evergreen"></i> Forest</button>
+          </div>
+        </div>
+
+        <div class="focus-tip">
+          <i class="ph-bold ph-lightbulb"></i>
+          <span id="focusTip">Tip: Put your phone face-down while studying.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HABIT TRACKER SECTION ===== -->
+    <section id="habits" class="section">
+      <div class="section-header">
+        <h2 class="section-title"><i class="ph-bold ph-calendar-check"></i> Habit Tracker</h2>
+        <p class="section-sub">Build streaks. Stay consistent.</p>
+      </div>
+
+      <!-- Add Habit -->
+      <div class="input-row card">
+        <input type="text" id="habitInput" placeholder="New habit to track…" maxlength="50" />
+        <button class="btn btn-primary" id="addHabitBtn">
+          <i class="ph-bold ph-plus"></i> Add
+        </button>
+      </div>
+
+      <!-- Habit List -->
+      <div class="habit-list" id="habitList"></div>
+
+      <div class="empty-state" id="habitEmpty">
+        <i class="ph-bold ph-calendar"></i>
+        <p>No habits yet. Build your first one!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MOBILE NAV (bottom bar) ===== -->
+  <nav class="mobile-nav">
+    <a href="#dashboard" class="mob-nav-link active" data-section="dashboard">
+      <i class="ph-bold ph-squares-four"></i><span>Home</span>
+    </a>
+    <a href="#pomodoro" class="mob-nav-link" data-section="pomodoro">
+      <i class="ph-bold ph-timer"></i><span>Timer</span>
+    </a>
+    <a href="#todos" class="mob-nav-link" data-section="todos">
+      <i class="ph-bold ph-check-square"></i><span>Tasks</span>
+    </a>
+    <a href="#goals" class="mob-nav-link" data-section="goals">
+      <i class="ph-bold ph-flag"></i><span>Goals</span>
+    </a>
+    <a href="#habits" class="mob-nav-link" data-section="habits">
+      <i class="ph-bold ph-calendar-check"></i><span>Habits</span>
+    </a>
+  </nav>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
